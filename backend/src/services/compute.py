@@ -27,9 +27,11 @@ def process_one():
         report = {
             "dataset_sha256": dataset["checksum"],
             "observations": dataset["row_count"],
+            "parameters": parameters.model_dump(),
             "metrics": result["metrics"],
             "diagnostics": result["diagnostics"],
-            "handoff": decision.handoff(result),
+            "calibration": result["calibration"],
+            "handoff": decision.handoff(result, parameters),
             "artifact": {"columns": list(records[0]), "records": records},
         }
         json.dumps(report, allow_nan=False)

@@ -1,0 +1,236 @@
+{
+  "source": "built-in tour-venue-next-stop-sparse (seed 17)",
+  "parameters": {
+    "minimum_zone_size": 8,
+    "calibration_version": "pooled_rear_slope",
+    "error_bar_confidence": 0.95,
+    "max_zone_error_db": 1.0,
+    "slope_prior_sd": 0.5,
+    "min_delivered_zones": 3
+  },
+  "metrics": {
+    "supported_zone_share": 0.75,
+    "clarity_fit_mae_db": 0.468269,
+    "delivered_zone_share": 0.75,
+    "delivered_zone_count": 3,
+    "review_zone_count": 1
+  },
+  "calibration": {
+    "version": "pooled_rear_slope",
+    "version_label": "信息加权部分池化（选定交接版）",
+    "chosen_version": true,
+    "spec_hash": "25b9afdc1b75cda6e5d9b78984644495d89856d6c3788c5fd523a64532bc11d0",
+    "baseline_decay_seconds": 1.4703,
+    "residual_sigma_db": 0.628112,
+    "residual_df": 106,
+    "error_bar_confidence": 0.95,
+    "error_bar_tcrit": 1.982597,
+    "common_slope_db_per_s": -2.020773,
+    "slope_heterogeneity_sd": 0.5,
+    "slope_shrinkage": {
+      "front": 0.803813,
+      "center": 0.813398,
+      "rear": 0.808147,
+      "balcony": 0.137089
+    },
+    "zones": [
+      {
+        "seat_zone": "front",
+        "sample_count": 42,
+        "observed": true,
+        "ols_slope_db_per_s": -1.494502,
+        "slope_se_db_per_s": 0.247018,
+        "effective_slope_db_per_s": -1.59775,
+        "reference_clarity_db": 10.477453,
+        "zone_mean_gap_db": 0.0,
+        "reference_error_bar_db": 0.192597,
+        "gap_error_bar_db": 0.192597,
+        "delivery_error_bar_db": 0.192597,
+        "slope_shrinkage": 0.803813,
+        "slope_deviation_raw_db_per_s": 0.526271,
+        "slope_deviation_pooled_db_per_s": 0.423023,
+        "delivered": true,
+        "reasons": [],
+        "reason_texts": []
+      },
+      {
+        "seat_zone": "center",
+        "sample_count": 38,
+        "observed": true,
+        "ols_slope_db_per_s": -1.94522,
+        "slope_se_db_per_s": 0.239484,
+        "effective_slope_db_per_s": -1.959319,
+        "reference_clarity_db": 7.219307,
+        "zone_mean_gap_db": -3.258146,
+        "reference_error_bar_db": 0.202022,
+        "gap_error_bar_db": 0.279117,
+        "delivery_error_bar_db": 0.279117,
+        "slope_shrinkage": 0.813398,
+        "slope_deviation_raw_db_per_s": 0.075553,
+        "slope_deviation_pooled_db_per_s": 0.061454,
+        "delivered": true,
+        "reasons": [],
+        "reason_texts": []
+      },
+      {
+        "seat_zone": "rear",
+        "sample_count": 30,
+        "observed": true,
+        "ols_slope_db_per_s": -2.52151,
+        "slope_se_db_per_s": 0.243618,
+        "effective_slope_db_per_s": -2.425442,
+        "reference_clarity_db": 4.018682,
+        "zone_mean_gap_db": -4.829698,
+        "reference_error_bar_db": 0.227458,
+        "gap_error_bar_db": 0.266859,
+        "delivery_error_bar_db": 0.266859,
+        "slope_shrinkage": 0.808147,
+        "slope_deviation_raw_db_per_s": -0.500737,
+        "slope_deviation_pooled_db_per_s": -0.404669,
+        "delivered": true,
+        "reasons": [],
+        "reason_texts": []
+      },
+      {
+        "seat_zone": "balcony",
+        "sample_count": 4,
+        "observed": true,
+        "ols_slope_db_per_s": -4.389312,
+        "slope_se_db_per_s": 1.254447,
+        "effective_slope_db_per_s": -2.345473,
+        "reference_clarity_db": 0.593204,
+        "zone_mean_gap_db": -6.645276,
+        "reference_error_bar_db": 0.624418,
+        "gap_error_bar_db": 0.635848,
+        "delivery_error_bar_db": 0.635848,
+        "slope_shrinkage": 0.137089,
+        "slope_deviation_raw_db_per_s": -2.368539,
+        "slope_deviation_pooled_db_per_s": -0.3247,
+        "delivered": false,
+        "reasons": [
+          "insufficient_points"
+        ],
+        "reason_texts": [
+          "测点数量少于单区最小样本数，散点不足以稳定估计座区差值。"
+        ]
+      }
+    ],
+    "rear_steepening": {
+      "zone": "rear",
+      "common_slope_db_per_s": -2.020773,
+      "rear_ols_slope_db_per_s": -2.52151,
+      "rear_pooled_slope_db_per_s": -2.425442,
+      "raw_deviation_db_per_s": -0.500737,
+      "pooled_deviation_db_per_s": -0.404669,
+      "shrinkage_factor": 0.808147,
+      "retained_ratio": 0.808147,
+      "raw_deviation_error_bar_db_per_s": 0.395825,
+      "pooled_deviation_error_bar_db_per_s": 0.319885,
+      "raw_shows_steepening": true,
+      "difference_preserved": true,
+      "interpretation": "后区斜率比公共斜率更负，即随混响变长清晰度下降更快；收缩后方向与量级保留。"
+    },
+    "review_residual_db": 1.6
+  },
+  "handoff": {
+    "metric": "supported_zone_share",
+    "operator": ">=",
+    "threshold": 0.8,
+    "success_action": "publish_seat_zone_contrasts",
+    "fallback_action": "remeasure_sparse_seating_zones",
+    "observed": 0.75,
+    "eligible": false,
+    "action": "remeasure_sparse_seating_zones",
+    "review_ids": [
+      "next-stop-111",
+      "next-stop-112",
+      "next-stop-113",
+      "next-stop-114"
+    ],
+    "calibration_version": "pooled_rear_slope",
+    "calibration_version_label": "信息加权部分池化（选定交接版）",
+    "calibration_spec_hash": "25b9afdc1b75cda6e5d9b78984644495d89856d6c3788c5fd523a64532bc11d0",
+    "zone_delivery": {
+      "metric": "single_zone_error_bar_95_half_width_db",
+      "operator": "<=",
+      "threshold_parameter": "max_zone_error_db",
+      "size_parameter": "minimum_zone_size",
+      "min_delivered_parameter": "min_delivered_zones",
+      "success_action": "deliver_qualified_seat_zones",
+      "fallback_action": "review_failed_zones_with_reasons",
+      "observed_delivered_zone_count": 3,
+      "required_delivered_zone_count": 3,
+      "delivered_zones": [
+        "front",
+        "center",
+        "rear"
+      ],
+      "review_zones": [
+        {
+          "seat_zone": "balcony",
+          "reasons": [
+            "insufficient_points"
+          ],
+          "reason_texts": [
+            "测点数量少于单区最小样本数，散点不足以稳定估计座区差值。"
+          ],
+          "sample_count": 4,
+          "delivery_error_bar_db": 0.635848
+        }
+      ],
+      "handoff_ready": true
+    },
+    "delivered_zones": [
+      "front",
+      "center",
+      "rear"
+    ],
+    "review_zones": [
+      {
+        "seat_zone": "balcony",
+        "reasons": [
+          "insufficient_points"
+        ],
+        "reason_texts": [
+          "测点数量少于单区最小样本数，散点不足以稳定估计座区差值。"
+        ],
+        "sample_count": 4,
+        "delivery_error_bar_db": 0.635848
+      }
+    ],
+    "zone_checklist": [
+      {
+        "seat_zone": "balcony",
+        "sample_count": 4,
+        "delivered": false,
+        "reasons": [
+          "insufficient_points"
+        ],
+        "reason_texts": [
+          "测点数量少于单区最小样本数，散点不足以稳定估计座区差值。"
+        ],
+        "zone_mean_gap_db": -6.645276,
+        "delivery_error_bar_db": 0.635848,
+        "reference_error_bar_db": 0.624418,
+        "ols_slope_db_per_s": -4.389312,
+        "effective_slope_db_per_s": -2.345473,
+        "slope_shrinkage": 0.137089
+      }
+    ],
+    "rear_steepening": {
+      "zone": "rear",
+      "common_slope_db_per_s": -2.020773,
+      "rear_ols_slope_db_per_s": -2.52151,
+      "rear_pooled_slope_db_per_s": -2.425442,
+      "raw_deviation_db_per_s": -0.500737,
+      "pooled_deviation_db_per_s": -0.404669,
+      "shrinkage_factor": 0.808147,
+      "retained_ratio": 0.808147,
+      "raw_deviation_error_bar_db_per_s": 0.395825,
+      "pooled_deviation_error_bar_db_per_s": 0.319885,
+      "raw_shows_steepening": true,
+      "difference_preserved": true,
+      "interpretation": "后区斜率比公共斜率更负，即随混响变长清晰度下降更快；收缩后方向与量级保留。"
+    }
+  }
+}

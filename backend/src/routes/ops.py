@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Query
 
 from src.cache import client
 from src.database import pool
-from src.domain import contract, decision
+from src.domain import calibration, contract, decision
 from src.enums import Role
 from src.models import audit
 from src.principal import require
@@ -30,6 +30,9 @@ def workflow():
         "observation": contract.Observation.model_json_schema(),
         "parameters": contract.Parameters.model_json_schema(),
         "handoff_rule": decision.RULE,
+        "zone_delivery_rule": decision.ZONE_DELIVERY_RULE,
+        "active_calibration_version": contract.DEFAULT_CALIBRATION,
+        "calibration_versions": calibration.VERSION_INFO,
     }
 
 
